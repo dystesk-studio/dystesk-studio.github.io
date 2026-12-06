@@ -2,45 +2,114 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dystesk — studio de jeux indépendant</title>
-<meta name="description" content="Dystesk est un studio indépendant français qui crée des jeux mobiles : énigmes, aventures et univers sombres.">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dystesk Studio · applis et jeux mobiles</title>
+<meta name="description" content="Dystesk Studio, studio indépendant d'applis mobiles : Covalence (chimie au lycée), Ça se cherche et Loterie des Âmes, sur l'App Store et Google Play.">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="logo" href="index.html">Dys<span>tesk</span></a>
-  <ul><li><a href="#jeux">Jeux</a></li><li><a href="#contact">Contact</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
-</nav></div></header>
+<div class="wrap">
 
-<main class="wrap">
-  <section class="hero">
-    <h1>Des jeux qui ne disent pas toujours la vérité.</h1>
-    <p>Dystesk est un studio indépendant basé près de Lyon. Nous créons des jeux mobiles d'énigmes et d'aventure, portés par des univers sombres et des récits soignés.</p>
-  </section>
+<header class="top">
+  <a class="brand" href="./" aria-label="Dystesk Studio, accueil">
+    <img src="assets/signature.webp" alt="Dystesk Studio" width="126" height="40">
+  </a>
+  <nav aria-label="Menu">
+    <a href="#applis">Applis</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <section id="jeux">
-    <h2>Nos jeux</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">En développement</span>
-        <h3>Sens Interdit</h3>
-        <p>Un jeu d'énigmes où les panneaux mentent. À vous de démêler le vrai du faux pour trouver votre chemin.</p>
+<main>
+<div class="hero">
+  <div>
+    <h1>Des applis qui<br>donnent <em>envie de jouer</em>.</h1>
+    <p>Dystesk Studio est un studio indépendant qui crée des applis mobiles ludiques&nbsp;: pour apprendre, pour rire, pour tenter sa chance.</p>
+  </div>
+  <img src="assets/mascotte.webp" alt="La mascotte de Dystesk Studio qui fait coucou" width="260" height="440">
+</div>
+
+<section id="applis" aria-labelledby="t-applis">
+  <h2 id="t-applis">Nos applis</h2>
+  <div class="apps">
+
+    <article class="card">
+      <div class="card-head">
+        <img src="assets/covalence.webp" alt="" width="64" height="64">
+        <div><h3>Covalence</h3><span class="tag">Chimie au lycée</span></div>
       </div>
-      <div class="card">
-        <span class="tag">En développement</span>
-        <h3>Les Âmes de Clairval</h3>
-        <p>Une aventure action-RPG dans l'univers de Nocthéa, sur les traces d'Aren, le Faucheur perdu.</p>
+      <p>Apprends la chimie du lycée en jouant&nbsp;: fiches, mini-jeux, quiz et sujets type bac. Seconde, Première et Terminale, sans pub.</p>
+      <div class="stores">
+        <a class="btn" href="https://apps.apple.com/fr/app/id6842084475" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>Télécharger sur</small>App Store</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=fr.covalence.app" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Disponible sur</small>Google Play</span></a>
       </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img src="assets/ca-se-cherche.webp" alt="" width="64" height="64">
+        <div><h3>Ça se cherche</h3><span class="tag">Quiz · Plus ou moins</span></div>
+      </div>
+      <p>Vraies ou inventées&nbsp;? Devine ce que les Français tapent vraiment en ligne, et quelle recherche est la plus populaire.</p>
+      <div class="stores">
+        <a class="btn" href="https://apps.apple.com/fr/app/id6837705656" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>Télécharger sur</small>App Store</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=fr.casecherche.app" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Disponible sur</small>Google Play</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img src="assets/loterie-des-ames.webp" alt="" width="64" height="64">
+        <div><h3>Loterie des Âmes</h3><span class="tag">Collection · Tout public</span></div>
+      </div>
+      <p>En quel animal vas-tu renaître&nbsp;? Un tirage selon le vrai nombre d'animaux sur Terre, et 273 espèces à collectionner.</p>
+      <div class="stores">
+        <a class="btn" href="https://apps.apple.com/fr/app/id6837436528" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>Télécharger sur</small>App Store</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=fr.loteriedesames.app" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Disponible sur</small>Google Play</span></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="youtube" aria-labelledby="t-yt">
+  <h2 id="t-yt">Sur YouTube</h2>
+  <div class="yt">
+    <div class="yt-icon"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+    <div>
+      <h3>La chimie du lycée en 3 minutes</h3>
+      <p>Une notion du programme expliquée simplement, épisode après épisode. Parfait pour réviser avec Covalence.</p>
+      <a class="btn primary" href="https://www.youtube.com/@dystesk.studio" rel="noopener">Voir la chaîne YouTube</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Une question, un retour sur l'un de nos jeux ? Écrivez-nous à <a href="mailto:dystesk.studio@gmail.com">dystesk.studio@gmail.com</a>.</p>
-  </section>
+<section id="contact" aria-labelledby="t-contact">
+  <h2 id="t-contact">Contact</h2>
+  <p>Une question, un bug, une idée&nbsp;? Écris-nous&nbsp;:</p>
+  <p><a class="mail" href="mailto:dystesk.studio@gmail.com">dystesk.studio@gmail.com</a></p>
+  <div class="socials">
+    <a class="btn" href="https://www.tiktok.com/@dystesk.studio" rel="noopener">TikTok</a>
+    <a class="btn" href="https://www.instagram.com/dystesk.studio" rel="noopener">Instagram</a>
+    <a class="btn" href="https://www.youtube.com/@dystesk.studio" rel="noopener">YouTube</a>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">© 2026 Dystesk — <a href="confidentialite.html">Politique de confidentialité</a> · <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<footer>
+  <a href="mentions-legales.html">Mentions légales</a>
+  <a href="confidentialite.html">Confidentialité</a>
+  <p>© 2026 Dystesk Studio</p>
+</footer>
+
+</div>
 </body>
 </html>
