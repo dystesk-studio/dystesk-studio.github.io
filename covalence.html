@@ -2,104 +2,133 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Covalence : la chimie du lycée en jouant · Dystesk Studio</title>
-<meta name="description" content="Apprends la chimie du lycée en jouant : fiches, mini-jeux, quiz et sujets type bac.">
+<title>Covalence · La chimie du lycée, version jeu</title>
+<meta name="description" content="Cours et mini-jeux de chimie pour la seconde, la première et la terminale. Cours gratuit, zéro pub. Sur l'App Store et Google Play.">
 <link rel="canonical" href="https://dystesk.com/covalence">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dystesk Studio">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Covalence : la chimie du lycée en jouant · Dystesk Studio">
-<meta property="og:description" content="Apprends la chimie du lycée en jouant : fiches, mini-jeux, quiz et sujets type bac.">
+<meta property="og:title" content="Covalence · La chimie du lycée, version jeu">
+<meta property="og:description" content="Toute la chimie de la 2nde à la Tle, en fiches et mini-jeux. Cours gratuit, zéro pub.">
 <meta property="og:url" content="https://dystesk.com/covalence">
 <meta property="og:image" content="https://dystesk.com/assets/covalence-og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0d">
-<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" href="assets/covalence.webp" type="image/webp">
+<link rel="preload" href="assets/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#0b1026;--ink:#eef1ff;--mute:#a7aed0;--blue:#4f8bff;--violet:#9b6bff;--glass:rgba(255,255,255,.06);--line:rgba(160,170,255,.22)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(155,107,255,.28),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(79,139,255,.22),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.badge{display:flex;align-items:center;gap:10px}
+.badge img.ic{width:44px;height:44px;border-radius:12px}
+.badge img.m{height:56px;width:auto;margin-left:auto}
+.badge b{font-size:20px;font-weight:800;letter-spacing:.01em}
+h1{font-size:clamp(30px,8.5vw,40px);line-height:1.08;font-weight:800;margin:16px 0 8px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:0 0 18px;font-size:17px}
+.dl{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 18px;border-radius:16px;text-decoration:none;font-weight:800;font-size:17px;border:1px solid var(--line);background:var(--glass)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.main{background:linear-gradient(135deg,var(--blue),var(--violet));border:0;color:#fff;box-shadow:0 10px 30px rgba(123,107,255,.35)}
+.reas{text-align:center;color:var(--mute);font-size:14px;margin:2px 0 0}
+.alt{text-align:center;font-size:14px;margin:4px 0 0}
+.alt a{color:var(--mute)}
+.both{display:none}
+.desk .both{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.desk .one,.desk .alt{display:none}
+.desk-note{display:none;text-align:center;color:var(--mute);font-size:14px;margin:6px 0 0}
+.desk .desk-note{display:block}
+section{margin-top:28px}
+h2{font-size:21px;font-weight:800;margin:0 0 12px}
+.prom{display:grid;gap:10px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.card b{display:block;font-size:16px}
+.card span{color:var(--mute);font-size:15px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.shot{flex:0 0 72%;max-width:260px;scroll-snap-align:start}
+.shot img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid var(--line);display:block;background:#141a3a}
+.shot .card{margin-top:8px;padding:10px 12px}
+.shot.txt .card{height:100%;display:flex;flex-direction:column;justify-content:center;aspect-ratio:9/16}
+.cta{text-align:center;font-size:20px;font-weight:800;margin:0 0 12px}
+.yt{display:flex;align-items:center;gap:12px;margin-top:14px}
+.yt p{margin:0;flex:1}
+.yt a{white-space:nowrap;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:12px;background:rgba(255,64,64,.16);border:1px solid rgba(255,90,90,.4)}
+footer{margin-top:34px;text-align:center;color:var(--mute);font-size:13px;display:grid;gap:6px}
+footer a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="./" aria-label="Dystesk Studio, accueil">
-    <img src="assets/signature.webp" alt="Dystesk Studio" width="126" height="40">
-  </a>
-  <nav aria-label="Menu">
-    <a href="./#applis">Applis</a>
-    <a href="./#youtube">YouTube</a>
-    <a href="./#contact">Contact</a>
-  </nav>
+<div class="wrap" id="top">
+
+<header class="badge">
+  <img class="ic" src="assets/covalence.webp" alt="" width="44" height="44">
+  <b>Covalence</b>
+  <img class="m" src="assets/mascotte-loupe.webp" alt="" width="32" height="56">
 </header>
 
-<main>
-<p class="crumb"><a href="./">Accueil</a> › Covalence</p>
-<div class="app-hero">
-  <img src="assets/covalence.webp" alt="" width="96" height="96">
-  <div><h1>Covalence : chimie au lycée</h1><p>Apprends la chimie du lycée en jouant : fiches, mini-jeux, quiz et sujets type bac.</p></div>
+<h1>La chimie du lycée, <em>version jeu.</em></h1>
+<p class="sub">Toute la chimie de la 2nde à la Tle, en fiches et en mini-jeux. Pour tes contrôles et le bac.</p>
+
+<div class="dl" data-dl>
+  <a class="btn main one" data-store="main" href="https://apps.apple.com/fr/app/id6842084475" rel="noopener">Télécharger Covalence</a>
+  <div class="both">
+    <a class="btn main" data-store="ios" href="https://apps.apple.com/fr/app/id6842084475" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store</a>
+    <a class="btn main" data-store="android" href="https://play.google.com/store/apps/details?id=fr.covalence.app" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a>
+  </div>
+  <p class="reas">Gratuit · Zéro pub · Sans compte</p>
+  <p class="alt"><a data-store="other" href="https://play.google.com/store/apps/details?id=fr.covalence.app" rel="noopener">Aussi disponible sur Google Play</a></p>
+  <p class="desk-note">Sur ordinateur ? Ouvre cette page sur ton téléphone : dystesk.com/covalence</p>
 </div>
-<div class="app-stores">
-      <a class="btn" href="https://apps.apple.com/fr/app/id6842084475" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>Télécharger sur</small>App Store</span></a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=fr.covalence.app" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Disponible sur</small>Google Play</span></a>
-</div>
-<ul class="facts"><li>Gratuit</li><li>Sans pub</li><li>Sans compte</li><li>Fonctionne hors connexion</li><li>Seconde → Terminale</li></ul>
 
-<section aria-labelledby="t-shots">
-  <h2 id="t-shots">Aperçu</h2>
-  <div class="gallery">
-    <img src="assets/covalence-1.webp" alt="Écran de Covalence" width="540" height="960" loading="lazy">
-    <img src="assets/covalence-2.webp" alt="Mini-jeu de Covalence" width="540" height="960" loading="lazy">
-    <img src="assets/covalence-3.webp" alt="Quiz de Covalence" width="540" height="960" loading="lazy">
+<section aria-labelledby="t-in">
+  <h2 id="t-in">Ce que tu trouves dedans</h2>
+  <div class="rail">
+    <figure class="shot" style="margin:0"><img src="assets/covalence-3.webp" alt="Une fiche de cours dans Covalence" width="540" height="960"><div class="card"><b>Cours</b><span>Une fiche claire par notion, l'essentiel en haut.</span></div></figure>
+    <figure class="shot" style="margin:0"><img src="assets/covalence-4.webp" alt="Un mini-jeu sur la quantité de matière" width="540" height="960" loading="lazy"><div class="card"><b>Mini-jeux</b><span>Manipule pour comprendre : balance, burette, courbes…</span></div></figure>
+    <figure class="shot" style="margin:0"><img src="assets/covalence-5.webp" alt="Un exercice type bac avec sa courbe de titrage" width="540" height="960" loading="lazy"><div class="card"><b>Type bac</b><span>43 exercices type bac et un contrôle noté par chapitre.</span></div></figure>
+    <figure class="shot" style="margin:0"><img src="assets/covalence-6.webp" alt="Le jeu Qui suis-je ? avec une molécule à reconnaître" width="540" height="960" loading="lazy"><div class="card"><b>Qui suis-je ?</b><span>Reconnais un maximum de molécules en 60 secondes.</span></div></figure>
   </div>
 </section>
 
-<section aria-labelledby="t-feat">
-  <h2 id="t-feat">Ce qui t'attend</h2>
-  <p>Seconde, Première et Terminale : tout le cours de chimie est gratuit, et chaque notion se comprend en la manipulant.</p>
-  <div class="features">
-    <div class="feature"><h3>Pour chaque notion</h3><ul><li>Une fiche claire, pensée pour le téléphone</li><li>Un mini-jeu pour manipuler : atome, doublets de Lewis, burette, courbe de titrage…</li><li>Un quiz avec des corrections qui expliquent l&#x27;erreur typique</li></ul></div>
-    <div class="feature"><h3>Pour réviser un contrôle</h3><ul><li>Un contrôle noté sur 20 par chapitre</li><li>43 exercices type bac</li><li>Les questions ratées reviennent dans « À revoir »</li></ul></div>
-    <div class="feature"><h3>Tout le programme de chimie</h3><ul><li>Seconde : atome, ions, Lewis, quantité de matière, solutions…</li><li>Première : oxydoréduction, titrages, spectroscopie IR…</li><li>Terminale : acides et bases, cinétique, piles, mécanismes…</li></ul></div>
-    <div class="feature"><h3>Pour le plaisir</h3><ul><li>Atelier : assemble des molécules atome par atome</li><li>Équilibre : équilibre des équations</li><li>Qui suis-je ? et le Défi du jour</li></ul></div>
+<section aria-labelledby="t-prom">
+  <h2 id="t-prom" hidden>Pourquoi Covalence</h2>
+  <div class="prom">
+    <div class="card"><b>📚 Tout le programme de chimie</b><span>Seconde, première et terminale, chapitre par chapitre.</span></div>
+    <div class="card"><b>🎁 Le cours est gratuit</b><span>Fiches, mini-jeux et quiz des 3 niveaux. Le Pack Lycée (4,99 € une fois, sans abonnement) débloque l'entraînement illimité.</span></div>
+    <div class="card"><b>🚫 Zéro pub</b><span>Pas de compte à créer, et ça marche sans connexion.</span></div>
   </div>
 </section>
 
-<section aria-labelledby="t-faq">
-  <h2 id="t-faq">Questions fréquentes</h2>
-  <details><summary>L&#x27;appli est-elle vraiment gratuite ?</summary><p>Oui. Toutes les fiches, tous les mini-jeux et tous les quiz des trois niveaux sont gratuits, sans publicité. Un Pack Lycée en achat unique, sans abonnement, retire les limites quotidiennes (contrôles, exercices type bac, révisions).</p></details>
-  <details><summary>Faut-il créer un compte ?</summary><p>Non. Covalence fonctionne sans compte et sans connexion. Ta progression reste sur ton téléphone.</p></details>
-  <details><summary>J&#x27;ai changé de téléphone, comment retrouver mon Pack ?</summary><p>Installe Covalence avec le même compte Google ou Apple, puis utilise « Restaurer mes achats » dans l&#x27;appli.</p></details>
-  <details><summary>Quel programme est couvert ?</summary><p>La partie chimie du programme de physique-chimie du lycée (programmes 2019), de la Seconde à la Terminale.</p></details>
-</section>
-
-<section aria-labelledby="t-support">
-  <h2 id="t-support">Support et confidentialité</h2>
-  <div class="support">
-    <p>Un bug, une question, une idée ? Écris-nous en précisant ton modèle de téléphone.</p>
-    <p><a class="mail" href="mailto:dystesk.studio@gmail.com?subject=Support%20Covalence">dystesk.studio@gmail.com</a></p>
-    <p><a href="confidentialite.html#covalence">Politique de confidentialité de Covalence</a></p>
+<section aria-labelledby="t-go">
+  <p class="cta" id="t-go">Prêt à tester ton niveau ?</p>
+  <div class="dl" data-dl>
+    <a class="btn main one" data-store="main" href="https://apps.apple.com/fr/app/id6842084475" rel="noopener">Télécharger Covalence</a>
+    <div class="both">
+      <a class="btn main" data-store="ios" href="https://apps.apple.com/fr/app/id6842084475" rel="noopener">App Store</a>
+      <a class="btn main" data-store="android" href="https://play.google.com/store/apps/details?id=fr.covalence.app" rel="noopener">Google Play</a>
+    </div>
+    <p class="alt"><a data-store="other" href="https://play.google.com/store/apps/details?id=fr.covalence.app" rel="noopener">Aussi disponible sur Google Play</a></p>
   </div>
+  <div class="card yt"><p>Envie de réviser en vidéo ?</p><a href="https://www.youtube.com/@dystesk.studio" rel="noopener">La chimie du lycée en 3 min ▶</a></div>
 </section>
-
-<section aria-labelledby="t-other">
-  <h2 id="t-other">Nos autres applis</h2>
-  <div class="other">
-    <a href="ca-se-cherche.html"><img src="assets/ca-se-cherche.webp" alt="" width="36" height="36">Ça se cherche</a>
-    <a href="loterie-des-ames.html"><img src="assets/loterie-des-ames.webp" alt="" width="36" height="36">Loterie des Âmes</a>
-  </div>
-</section>
-</main>
 
 <footer>
-  <a href="mentions-legales.html">Mentions légales</a>
-  <a href="confidentialite.html">Confidentialité</a>
-  <p>© 2026 Dystesk Studio</p>
+  <span>Aussi par Dystesk Studio : <a href="loterie-des-ames.html">Loterie des Âmes</a> · <a href="ca-se-cherche.html">Ça se cherche</a></span>
+  <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
+  <span>© 2026 Dystesk Studio</span>
 </footer>
+
 </div>
+<script src="assets/covalence-go.js"></script>
 </body>
 </html>
