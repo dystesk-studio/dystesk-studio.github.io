@@ -5,7 +5,7 @@
   // Jeton fournisseur App Store Connect (App Analytics > Campagnes). Vide = pas de suivi Apple.
   var APPLE_PT = '129841741';
 
-  var ok = ['tiktok', 'insta', 'yt', 'flash'];
+  var ok = ['tiktok', 'insta', 'yt', 'flash', 'pin-en', 'pin-fr'];
   var src = 'site';
   try {
     var s = new URLSearchParams(location.search).get('src');
@@ -24,10 +24,14 @@
 
   if (!isIOS && !isAndroid) document.body.classList.add('desk');
 
+  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  if (en) play += '&hl=en';
   var mainUrl = isAndroid ? play : ios;
   var otherUrl = isAndroid ? ios : play;
-  var mainLabel = isAndroid ? 'Disponible sur Google Play' : "Télécharger sur l'App Store";
-  var otherLabel = isAndroid ? "Aussi disponible sur l'App Store" : 'Aussi disponible sur Google Play';
+  var mainLabel = en ? (isAndroid ? 'Get it on Google Play' : 'Download on the App Store')
+                     : (isAndroid ? 'Disponible sur Google Play' : "Télécharger sur l'App Store");
+  var otherLabel = en ? (isAndroid ? 'Also on the App Store' : 'Also on Google Play')
+                      : (isAndroid ? "Aussi disponible sur l'App Store" : 'Aussi disponible sur Google Play');
 
   var q = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   q('[data-store="main"]').forEach(function (a) { a.href = mainUrl; a.textContent = mainLabel; });
