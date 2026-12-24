@@ -206,3 +206,6 @@ details p{margin:10px 0 0;color:var(--muted)}
 .exo details p{color:var(--text)}
 .exo details p.fine{color:var(--muted);margin-top:10px}
 .train .more{flex-basis:100%}
+
+/* --- Sous-titre du grand titre (pages d'appli) --- */
+.h1sub{display:block;font-size:.5em;line-height:1.3;font-weight:700;color:var(--muted);margin-top:6px;letter-spacing:0}
